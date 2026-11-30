@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>GOETTEMS Sports</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#142238;--muted:#718096;--line:#e7edf5;--blue:#2563eb;--blue2:#eaf1ff;--green:#16a36a;--red:#e14b55;--shadow:0 8px 28px rgba(25,48,80,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}.app{max-width:1080px;margin:auto;min-height:100vh;padding-bottom:86px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.4px;font-size:20px}.brand span{color:var(--blue)}.tagline{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:-2px}
+.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:white;color:#42536b;font-size:18px}
+main{padding:22px}.hero{background:linear-gradient(120deg,#142d55,#2563eb);border-radius:22px;padding:23px;color:white;box-shadow:0 12px 30px #1c4b9c24;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c9d9ff;font-weight:800}.hero h1{font-size:26px;line-height:1.15;margin:8px 0}.hero p{margin:0;color:#dbe7ff;font-size:13px}.hero-mark{width:70px;height:70px;border:1px solid #ffffff50;border-radius:22px;display:grid;place-items:center;font-size:31px;background:#ffffff16}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;color:#607087;font-size:12px;font-weight:700;white-space:nowrap}.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.datebar{display:flex;align-items:center;gap:8px;margin:12px 0}.datebar button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:#42536b}.datebar strong{font-size:13px;flex:1;text-align:center}
+.match-list{display:grid;gap:11px}.league-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12px;color:#50627a;margin:16px 2px 7px;text-transform:uppercase;letter-spacing:.5px}.league-dot{width:8px;height:8px;background:var(--blue);border-radius:50%}
+.match{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px 15px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}.match:active{transform:scale(.99)}.matchtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.status{font-size:10px;font-weight:900;letter-spacing:.5px;color:var(--muted)}.status.live{color:var(--green)}.teams{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:8px}.team{display:flex;align-items:center;gap:9px;min-width:0;font-weight:750;font-size:13px}.team.away{justify-content:flex-end;text-align:right}.crest{width:30px;height:30px;border-radius:50%;background:#f0f4fa;display:grid;place-items:center;font-size:17px;flex:none}.score{text-align:center;font-size:20px;font-weight:900;letter-spacing:1px}.score small{font-size:10px;color:var(--muted);display:block;letter-spacing:0;font-weight:600}.matchfoot{display:flex;justify-content:space-between;margin-top:11px;color:var(--muted);font-size:11px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(14px);display:flex;justify-content:center;z-index:8}.nav{width:min(1080px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px max(8px,env(safe-area-inset-bottom))}.nav button{border:0;background:none;color:#8492a6;font-size:10px;font-weight:700;padding:5px 2px}.nav .ico{font-size:20px;display:block;margin-bottom:2px}.nav button.active{color:var(--blue)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow);margin-top:12px}.empty{text-align:center;padding:38px 18px;color:var(--muted)}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:16px}.standings{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}.standings th,.standings td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:center}.standings th{color:var(--muted);font-size:10px;text-transform:uppercase;background:#fafcff}.standings td:nth-child(2),.standings th:nth-child(2){text-align:left}.pos{font-weight:900;color:var(--blue)}
+.modalback{position:fixed;inset:0;background:#0b193080;z-index:20;display:none;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{background:var(--bg);width:min(650px,100%);max-height:88vh;overflow:auto;border-radius:23px 23px 0 0;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:white;border-radius:50%;width:35px;height:35px;font-size:19px}.bigscore{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:15px 0}.bigscore .teams{grid-template-columns:1fr 90px 1fr}.bigscore .crest{width:42px;height:42px}.bigscore .team{display:flex;flex-direction:column;justify-content:center;text-align:center}.bigscore .score{font-size:30px}.statrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;align-items:center;margin:13px 0;font-size:12px}.bar{height:7px;background:#e9eef6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.notice{background:#fff8e8;border:1px solid #f4e4b8;color:#7b5b13;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:14px}
+@media(min-width:720px){main{padding:28px}.match-list{grid-template-columns:repeat(2,minmax(0,1fr))}.league-title{grid-column:1/-1}.hero h1{font-size:32px}.modalback{align-items:center}.modal{border-radius:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">GOETTEMS <span>SPORTS</span></div><div class="tagline">YOUR FOOTBALL CENTER</div></div><button class="iconbtn" id="notifyBtn" aria-label="Ativar notificações">♧</button></header>
+<main id="content">
+<section class="hero"><div><div class="eyebrow">Futebol em um só lugar</div><h1>Viva cada<br>momento do jogo.</h1><p>Placar, resultados e campeonatos.</p></div><div class="hero-mark">⚽</div></section>
+<div class="section-head"><h2 id="pageTitle">Jogos</h2><span class="muted" id="todayLabel"></span></div>
+<div id="filters" class="filters"><button class="chip active" data-filter="all">Todos</button><button class="chip" data-filter="live">Ao vivo</button><button class="chip" data-filter="scheduled">Em breve</button><button class="chip" data-filter="finished">Encerrados</button></div>
+<div class="datebar"><button id="prevDay">‹</button><strong id="dateLabel"></strong><button id="nextDay">›</button><button id="todayBtn">Hoje</button></div>
+<div id="view"></div>
+<div class="notice">Modo demonstração: os jogos exibidos são fictícios. Conecte uma API de futebol para receber placares reais e atualizações automáticas.</div>
+</main>
+</div>
+<nav class="bottom"><div class="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span>Início</button>
+<button data-page="live"><span class="ico">◉</span>Ao vivo</button>
+<button data-page="games"><span class="ico">▦</span>Jogos</button>
+<button data-page="leagues"><span class="ico">🏆</span>Ligas</button>
+<button data-page="favorites"><span class="ico">☆</span>Favoritos</button>
+</div></nav>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><strong>Detalhes da partida</strong><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<script>
+const competitions = [
+ {name:'Brasileirão Série A',key:'brasileirao'},
+ {name:'Copa do Brasil',key:'copa-do-brasil'},
+ {name:'Copa Libertadores',key:'libertadores'},
+ {name:'Copa Sul-Americana',key:'sudamericana'},
+ {name:'Premier League',key:'epl'},
+ {name:'Champions League',key:'ucl'},
+ {name:'La Liga',key:'laliga'},
+ {name:'Bundesliga',key:'bundesliga'},
+ {name:'Serie A italiana',key:'seriea'},
+ {name:'Ligue 1',key:'ligue1'},
+ {name:'Europa League',key:'uel'}
+];
+const today=new Date(); today.setHours(0,0,0,0);
+let selectedDate=new Date(today), filter='all', page='home', apiMatches=[], currentMatches=[];
+const favorites=new Set(JSON.parse(localStorage.getItem('gs-favs')||'[]'));
+const $=id=>document.getElementById(id);
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fmt(d){return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})}
+function safeStatus(s){const x=(s||'').toLowerCase();return x==='in_progress'||x==='live'?'live':x==='final'||x==='finished'?'finished':'scheduled'}
+function timeOf(m){if(!m.start_time)return 'Horário não informado';const d=new Date(m.start_time);return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
+function render(){
+ $('dateLabel').textContent=fmt(selectedDate);$('todayLabel').textContent=dateKey(selectedDate)===dateKey(today)?'HOJE':'';
+ const view=$('view');
+ $('filters').style.display=page==='leagues'?'none':'flex';document.querySelector('.datebar').style.display=page==='leagues'?'none':'flex';
+ if(page==='leagues'){renderLeagues(view);return}
+ $('pageTitle').textContent=page==='live'?'Partidas ao vivo':page==='games'?'Calendário de jogos':page==='favorites'?'Seus favoritos':'Jogos';
+ let matches=currentMatches.filter(m=>page==='live'?m.status==='live':page==='favorites'?(favorites.has(m.home)||favorites.has(m.away)):filter==='all'||m.status===filter);
+ if(!matches.length){view.innerHTML='<div class="panel empty"><strong>Nenhuma partida encontrada</strong><br><small>Não há jogos retornados pela API para esta data e filtro. Tente outra data ou competição.</small></div>';return}
+ let html='',league='';
+ matches.forEach(m=>{
+  if(m.league!==league){league=m.league;html+=`<div class="league-title"><span class="league-dot"></span>${league}</div>`}
+  const status=m.status==='live'?'<span class="status live">● EM ANDAMENTO</span>':m.status==='finished'?'<span class="status">ENCERRADO</span>':`<span class="status">AGENDADO · ${m.time}</span>`;
+  const score=m.status==='scheduled'?`<div class="score">${m.time}<small>HORÁRIO</small></div>`:`<div class="score">${m.h??'-'} - ${m.a??'-'}<small>${m.status==='live'?'AO VIVO':'FIM DE JOGO'}</small></div>`;
+  html+=`<article class="match" onclick="openMatch('${encodeURIComponent(m.id)}')"><div class="matchtop"><span class="muted">${league}</span>${status}</div><div class="teams"><div class="team"><span class="crest">⚽</span><span>${m.home}</span></div>${score}<div class="team away"><span>${m.away}</span><span class="crest">⚽</span></div></div><div class="matchfoot"><span>${m.round||'Partida'}</span><span>Ver detalhes →</span></div></article>`;
+ });
+ view.innerHTML='<div class="match-list">'+html+'</div>';
+}
+function renderLeagues(view){
+ $('pageTitle').textContent='Competições';
+ view.innerHTML='<div class="panel"><strong>Competições disponíveis</strong><p class="muted">Dados consultados na API Ninjas. A cobertura depende do plano da sua conta.</p>'+competitions.map(c=>`<div style="padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap"><span>🏆 &nbsp;${c.name}</span><span><button class="chip" onclick="showClubs('${c.key}','${c.name}')">Times</button> <button class="chip" onclick="showStandings('${c.key}','${c.name}')">Tabela</button></span></div>`).join('')+'</div>';
+}
+async function loadMatches(){
+ $('view').innerHTML='<div class="panel empty">Buscando partidas na API Ninjas…</div>';
+ try{
+  const r=await fetch(`/api/matches?date=${dateKey(selectedDate)}`);
+  const body=await r.json();if(!r.ok)throw new Error(body.error||'Falha ao consultar partidas');
+  apiMatches=body.matches||[];
+  currentMatches=apiMatches.map((m,i)=>({
+   id:m.game_id||`${m.league}-${i}`,league:competitions.find(c=>c.key===m.league)?.name||m.league,
+   home:m.home_team?.name||'Time da casa',away:m.away_team?.name||'Time visitante',
+   h:m.home_score,a:m.away_score,status:safeStatus(m.status),time:timeOf(m),
+   round:m.round||m.season_label||'',raw:m
+  }));
+  render();
+ }catch(e){
+  currentMatches=[];render();
+  $('view').innerHTML=`<div class="panel empty"><strong>Não foi possível carregar os jogos</strong><br><small>${e.message}</small><br><br><small>Confira se o servidor está publicado e se API_NINJAS_KEY foi configurada nas variáveis de ambiente.</small></div>`;
+ }
+}
+async function showStandings(key,name){
+ $('view').innerHTML='<div class="panel empty">Carregando classificação…</div>';
+ try{
+  const r=await fetch(`/api/standings?league=${encodeURIComponent(key)}`), data=await r.json();
+  if(!r.ok)throw new Error(data.error||'Falha ao carregar tabela');
+  if(!Array.isArray(data)||!data.length)throw new Error('A API não retornou classificação para esta competição.');
+  const first=data[0];
+  const cols=[['Posição','league_rank'],['Clube','team_name'],['PTS','points'],['J','matches_played'],['V','wins'],['E','draws'],['D','losses'],['SG','goal_difference']];
+  const rows=data.map((x,i)=>`<tr><td class="pos">${x.league_rank??i+1}</td><td>${x.team_name||x.name||x.team?.name||'—'}</td><td>${x.points??'—'}</td><td>${x.matches_played??x.played??'—'}</td><td>${x.wins??'—'}</td><td>${x.draws??'—'}</td><td>${x.losses??'—'}</td><td>${x.goal_difference??'—'}</td></tr>`).join('');
+  $('view').innerHTML=`<div class="section-head"><h2>${name}</h2><span class="muted">${data.length} equipes</span></div><div class="table-wrap"><table class="standings"><thead><tr><th>#</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody>${rows}</tbody></table></div><button class="chip" style="margin-top:12px" onclick="renderLeagues($('view'))">← Competições</button>`;
+ }catch(e){$('view').innerHTML=`<div class="panel empty"><strong>Tabela indisponível</strong><br><small>${e.message}</small></div><button class="chip" onclick="renderLeagues($('view'))">← Voltar</button>`}
+}
+async function showClubs(key,name){
+ $('view').innerHTML='<div class="panel empty">Carregando clubes…</div>';
+ try{
+  const r=await fetch(`/api/clubs?league=${encodeURIComponent(key)}`),data=await r.json();
+  if(!r.ok)throw new Error(data.error||'Falha ao carregar clubes');
+  if(!Array.isArray(data)||!data.length)throw new Error('A API não retornou clubes para esta competição.');
+  $('view').innerHTML=`<div class="section-head"><h2>${name}</h2><span class="muted">${data.length} clubes</span></div><div class="panel"><strong>Clubes encontrados</strong>${data.map(t=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><strong>${t.name||t.team_name||'Clube'}</strong><div class="muted">${t.country||''}${t.venue?' · '+t.venue:''}</div></div>`).join('')}</div><button class="chip" style="margin-top:12px" onclick="renderLeagues($('view'))">← Competições</button>`;
+ }catch(e){$('view').innerHTML=`<div class="panel empty"><strong>Clubes indisponíveis</strong><br><small>${e.message}</small></div><button class="chip" onclick="renderLeagues($('view'))">← Voltar</button>`}
+}
+function openMatch(id){
+ const m=currentMatches.find(x=>String(x.id)===decodeURIComponent(id));if(!m)return;
+ const status=m.status==='live'?'Em andamento':m.status==='finished'?'Encerrado':'Agendado';
+ $('modalBody').innerHTML=`<div class="bigscore"><div class="muted">${m.league} · ${status}</div><div class="teams" style="margin-top:18px"><div class="team">⚽ ${m.home}</div><div class="score">${m.status==='scheduled'?'VS':`${m.h??'-'} - ${m.a??'-'}`}</div><div class="team">⚽ ${m.away}</div></div><p class="muted">${m.time} · ${m.round}</p></div><div class="panel"><strong>Informações da partida</strong><p class="muted">A API Ninjas fornece placar, estado, horário, rodada e detalhes de gols por período quando disponíveis. Estatísticas detalhadas de posse, finalizações e escanteios não são fornecidas por este endpoint.</p></div><button class="chip" onclick="toggleFav('${m.home}')">${favorites.has(m.home)?'★ Remover':'☆ Favoritar'} ${m.home}</button> <button class="chip" onclick="toggleFav('${m.away}')">${favorites.has(m.away)?'★ Remover':'☆ Favoritar'} ${m.away}</button>`;
+ $('modal').classList.add('show');
+}
+function toggleFav(team){favorites.has(team)?favorites.delete(team):favorites.add(team);localStorage.setItem('gs-favs',JSON.stringify([...favorites]));render();if(page!=='leagues'){const m=currentMatches.find(x=>x.home===team||x.away===team);if(m)openMatch(encodeURIComponent(m.id))}}
+$('closeModal').onclick=()=>$('modal').classList.remove('show');
+$('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+$('prevDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()-1);render();loadMatches()};
+$('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);render();loadMatches()};
+$('todayBtn').onclick=()=>{selectedDate=new Date(today);render();loadMatches()};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));if(page==='leagues')render();else{render();loadMatches()}});
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Este navegador não oferece notificações web.');return}const p=await Notification.requestPermission();alert(p==='granted'?'Permissão concedida. Alertas automáticos de gols ainda não estão disponíveis nesta versão.':'Permissão não concedida.')};
+render();loadMatches();
+setInterval(()=>{if(dateKey(selectedDate)===dateKey(today)&&page!=='leagues')loadMatches()},60000);
+</script>
+</body></html>
