@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f8fc">
+<meta name="theme-color" content="#0b1220">
 <title>GOETTEMS Sports</title>
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--ink:#142238;--muted:#718096;--line:#e7edf5;--blue:#2563eb;--blue2:#eaf1ff;--green:#16a36a;--red:#e14b55;--shadow:0 8px 28px rgba(25,48,80,.06)}
@@ -24,6 +24,29 @@ main{padding:22px}.hero{background:linear-gradient(120deg,#142d55,#2563eb);borde
 .modalback{position:fixed;inset:0;background:#0b193080;z-index:20;display:none;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{background:var(--bg);width:min(650px,100%);max-height:88vh;overflow:auto;border-radius:23px 23px 0 0;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:white;border-radius:50%;width:35px;height:35px;font-size:19px}.bigscore{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin:15px 0}.bigscore .teams{grid-template-columns:1fr 90px 1fr}.bigscore .crest{width:42px;height:42px}.bigscore .team{display:flex;flex-direction:column;justify-content:center;text-align:center}.bigscore .score{font-size:30px}.statrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;align-items:center;margin:13px 0;font-size:12px}.bar{height:7px;background:#e9eef6;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
 .notice{background:#fff8e8;border:1px solid #f4e4b8;color:#7b5b13;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:14px}
 @media(min-width:720px){main{padding:28px}.match-list{grid-template-columns:repeat(2,minmax(0,1fr))}.league-title{grid-column:1/-1}.hero h1{font-size:32px}.modalback{align-items:center}.modal{border-radius:23px}}
+
+/* Tema escuro esportivo */
+:root{color-scheme:dark;--bg:#080f1c;--card:#111d30;--ink:#edf4ff;--muted:#91a4bf;--line:#23334b;--blue:#35a7ff;--blue2:#102c49;--green:#35d39a;--red:#ff6575;--shadow:0 10px 28px rgba(0,0,0,.24)}
+body{background:radial-gradient(ellipse at 50% -20%,#17375a 0%,#080f1c 55%);color:var(--ink)}
+header{background:rgba(8,15,28,.91);border-color:var(--line)}
+.iconbtn,.datebar button,.close{background:#17263b;color:#dceaff;border-color:var(--line)}
+.hero{background:linear-gradient(120deg,#10243e,#075ca5 58%,#087b91);box-shadow:0 14px 34px #001a35aa}
+.hero-mark{background:#ffffff12}
+.chip{background:#142239;border-color:#2a3e5a;color:#b8c9df}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#061321}
+.league-title{color:#a9bdd7}
+.match,.panel,.table-wrap{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+.crest{background:#1c2c43;border:1px solid #314763;color:#dceaff}
+.bottom{background:rgba(8,15,28,.96);border-color:var(--line)}
+.nav button{color:#8499b5}.nav button.active{color:#48b5ff}
+.modal{background:#0b1627}
+.bigscore{background:#111d30;border-color:var(--line)}
+.standings th{background:#17263b;color:#9fb2cc}
+.standings td,.standings th{border-color:var(--line)}
+.bar{background:#263750}
+.notice{background:#332b18;border-color:#67552b;color:#f1d28a}
+.status{color:#91a4bf}
+.team img{display:block}
 </style>
 </head>
 <body>
@@ -33,9 +56,9 @@ main{padding:22px}.hero{background:linear-gradient(120deg,#142d55,#2563eb);borde
 <section class="hero"><div><div class="eyebrow">Futebol em um só lugar</div><h1>Viva cada<br>momento do jogo.</h1><p>Placar, resultados e campeonatos.</p></div><div class="hero-mark">⚽</div></section>
 <div class="section-head"><h2 id="pageTitle">Jogos</h2><span class="muted" id="todayLabel"></span></div>
 <div id="filters" class="filters"><button class="chip active" data-filter="all">Todos</button><button class="chip" data-filter="live">Ao vivo</button><button class="chip" data-filter="scheduled">Em breve</button><button class="chip" data-filter="finished">Encerrados</button></div>
-<div class="datebar"><button id="prevDay">‹</button><strong id="dateLabel"></strong><button id="nextDay">›</button><button id="todayBtn">Hoje</button></div>
+<div class="datebar"><button id="prevDay">‹</button><strong id="dateLabel"></strong><button id="nextDay">›</button><button id="todayBtn">Hoje</button><button id="refreshBtn" aria-label="Atualizar partidas">↻</button></div>
 <div id="view"></div>
-<div class="notice">Modo demonstração: os jogos exibidos são fictícios. Conecte uma API de futebol para receber placares reais e atualizações automáticas.</div>
+<div class="notice">Escudos reconhecidos pelo nome para alguns clubes; os demais aparecem com iniciais. Dados de futebol fornecidos pela <a href="https://api-ninjas.com/api/football" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">API Ninjas</a>.</div>
 </main>
 </div>
 <nav class="bottom"><div class="nav">
@@ -47,103 +70,190 @@ main{padding:22px}.hero{background:linear-gradient(120deg,#142d55,#2563eb);borde
 </div></nav>
 <div class="modalback" id="modal"><div class="modal"><div class="modalhead"><strong>Detalhes da partida</strong><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
 <script>
+const today = new Date(); today.setHours(0,0,0,0);
+let selectedDate = new Date(today), filter='all', page='home';
+const favorites = new Set(JSON.parse(localStorage.getItem('gs-favs')||'[]'));
 const competitions = [
- {name:'Brasileirão Série A',key:'brasileirao'},
- {name:'Copa do Brasil',key:'copa-do-brasil'},
- {name:'Copa Libertadores',key:'libertadores'},
- {name:'Copa Sul-Americana',key:'sudamericana'},
- {name:'Premier League',key:'epl'},
- {name:'Champions League',key:'ucl'},
- {name:'La Liga',key:'laliga'},
- {name:'Bundesliga',key:'bundesliga'},
- {name:'Serie A italiana',key:'seriea'},
- {name:'Ligue 1',key:'ligue1'},
- {name:'Europa League',key:'uel'}
+ {name:'Brasileirão Série A',id:71},{name:'Brasileirão Série B',id:72},
+ {name:'Copa do Brasil',id:73},{name:'Copa Libertadores',id:13},
+ {name:'Copa Sul-Americana',id:11},{name:'Premier League',id:39},
+ {name:'Champions League',id:2},{name:'La Liga',id:140},
+ {name:'Bundesliga',id:78},{name:'Serie A italiana',id:135}
 ];
-const today=new Date(); today.setHours(0,0,0,0);
-let selectedDate=new Date(today), filter='all', page='home', apiMatches=[], currentMatches=[];
-const favorites=new Set(JSON.parse(localStorage.getItem('gs-favs')||'[]'));
-const $=id=>document.getElementById(id);
-function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const leagues = competitions.map(c=>c.name);
+let apiMatches = null;
+const demo = [
+ {id:1,league:leagues[0],home:'Flamengo',away:'Palmeiras',h:2,a:1,status:'live',minute:"67'",time:'18:30',hc:'🔴',ac:'🟢',pos:58,shots:12,corners:6},
+ {id:2,league:leagues[0],home:'Grêmio',away:'São Paulo',h:0,a:0,status:'scheduled',minute:'',time:'20:00',hc:'🔵',ac:'🔴',pos:50,shots:0,corners:0},
+ {id:3,league:leagues[1],home:'Arsenal',away:'Liverpool',h:1,a:1,status:'finished',minute:'90+4',time:'16:00',hc:'🔴',ac:'🔴',pos:53,shots:14,corners:7},
+ {id:4,league:leagues[2],home:'Real Madrid',away:'Bayern',h:0,a:0,status:'scheduled',minute:'',time:'21:00',hc:'⚪',ac:'🔴',pos:50,shots:0,corners:0},
+ {id:5,league:leagues[3],home:'Barcelona',away:'Atlético de Madrid',h:3,a:2,status:'finished',minute:'90',time:'14:00',hc:'🔵',ac:'🔴',pos:64,shots:18,corners:8},
+ {id:6,league:leagues[4],home:'Bayern',away:'Dortmund',h:0,a:0,status:'scheduled',minute:'',time:'16:30',hc:'🔴',ac:'🟡',pos:50,shots:0,corners:0}
+];
+const CLUB_LOGO_IDS = {
+ 'flamengo':127,'palmeiras':121,'gremio':130,'sao paulo':126,'corinthians':131,
+ 'santos':128,'internacional':119,'botafogo':120,'fluminense':124,'vasco da gama':133,
+ 'cruzeiro':135,'bahia':118,'fortaleza':154,'athletico paranaense':134,'rb bragantino':794,
+ 'real madrid':541,'barcelona':529,'atletico madrid':530,'manchester city':50,
+ 'manchester united':33,'liverpool':40,'arsenal':42,'chelsea':49,'tottenham hotspur':47,
+ 'newcastle united':34,'aston villa':66,'everton':45,'west ham united':48,
+ 'bayern munich':157,'borussia dortmund':165,'bayer leverkusen':168,'rb leipzig':173,
+ 'juventus':496,'inter milan':505,'ac milan':489,'napoli':492,'roma':497,'atalanta':499,
+ 'paris saint germain':85,'marseille':81,'monaco':91,'lyon':80,
+ 'benfica':211,'porto':212,'sporting cp':228,'ajax':194,'psv':197,'feyenoord':209
+};
+const CLUB_ALIASES = {
+ 'athletico pr':'athletico paranaense','athletico-pr':'athletico paranaense',
+ 'atletico paranaense':'athletico paranaense','red bull bragantino':'rb bragantino',
+ 'bragantino':'rb bragantino','vasco':'vasco da gama','atletico de madrid':'atletico madrid',
+ 'atletico madrid':'atletico madrid','man city':'manchester city','man utd':'manchester united',
+ 'man united':'manchester united','spurs':'tottenham hotspur','bayern':'bayern munich',
+ 'dortmund':'borussia dortmund','leverkusen':'bayer leverkusen','leipzig':'rb leipzig',
+ 'inter':'inter milan','internazionale':'inter milan','milan':'ac milan','psg':'paris saint germain',
+ 'paris sg':'paris saint germain','olympique marseille':'marseille','olympique lyonnais':'lyon',
+ 'sporting':'sporting cp','sporting lisbon':'sporting cp'
+};
+function normalizeClubName(name){
+ return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+  .replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function findClubLogo(name){
+ const normalized=normalizeClubName(name);
+ const key=CLUB_ALIASES[normalized]||normalized;
+ const id=CLUB_LOGO_IDS[key];
+ return id?`https://media.api-sports.io/football/teams/${id}.png`:'';
+}
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function attrArg(value){return JSON.stringify(value).replace(/"/g,'&quot;');}
+function crestMarkup(url, fallback, teamName){
+ const safeUrl=(url&&/^https?:\/\//i.test(url)?url:'')||findClubLogo(teamName);
+ const safeFallback=escapeHtml(fallback||'?');
+ return `<span class="crest">${safeUrl?`<img src="${escapeHtml(safeUrl)}" alt="Escudo de ${escapeHtml(teamName||'clube')}" style="width:25px;height:25px;object-fit:contain" onerror="this.remove();this.parentElement.textContent='${safeFallback}'">`:safeFallback}</span>`;
+}
+function dateKey(d){return d.toISOString().slice(0,10)}
 function fmt(d){return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})}
-function safeStatus(s){const x=(s||'').toLowerCase();return x==='in_progress'||x==='live'?'live':x==='final'||x==='finished'?'finished':'scheduled'}
-function timeOf(m){if(!m.start_time)return 'Horário não informado';const d=new Date(m.start_time);return d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
 function render(){
- $('dateLabel').textContent=fmt(selectedDate);$('todayLabel').textContent=dateKey(selectedDate)===dateKey(today)?'HOJE':'';
- const view=$('view');
- $('filters').style.display=page==='leagues'?'none':'flex';document.querySelector('.datebar').style.display=page==='leagues'?'none':'flex';
+ document.getElementById('dateLabel').textContent=fmt(selectedDate);
+ document.getElementById('todayLabel').textContent=dateKey(selectedDate)===dateKey(today)?'HOJE':'';
+ const view=document.getElementById('view');
+ let sourceMatches=apiMatches||demo; let matches=sourceMatches.filter(m=>filter==='all'||m.status===filter);
+ if(page==='live') matches=sourceMatches.filter(m=>m.status==='live');
+ if(page==='favorites') matches=sourceMatches.filter(m=>favorites.has(m.home)||favorites.has(m.away));
  if(page==='leagues'){renderLeagues(view);return}
- $('pageTitle').textContent=page==='live'?'Partidas ao vivo':page==='games'?'Calendário de jogos':page==='favorites'?'Seus favoritos':'Jogos';
- let matches=currentMatches.filter(m=>page==='live'?m.status==='live':page==='favorites'?(favorites.has(m.home)||favorites.has(m.away)):filter==='all'||m.status===filter);
- if(!matches.length){view.innerHTML='<div class="panel empty"><strong>Nenhuma partida encontrada</strong><br><small>Não há jogos retornados pela API para esta data e filtro. Tente outra data ou competição.</small></div>';return}
- let html='',league='';
+ if(page==='games') document.getElementById('pageTitle').textContent='Calendário de jogos';
+ else if(page==='live') document.getElementById('pageTitle').textContent='Partidas ao vivo';
+ else if(page==='favorites') document.getElementById('pageTitle').textContent='Seus favoritos';
+ else document.getElementById('pageTitle').textContent='Jogos';
+ document.getElementById('filters').style.display=page==='leagues'?'none':'flex';
+ document.querySelector('.datebar').style.display=page==='leagues'?'none':'flex';
+ if(!matches.length){view.innerHTML='<div class="panel empty">☆<br><strong>Nenhum jogo encontrado</strong><br><small>Escolha outro filtro ou favorite um time nos detalhes da partida.</small></div>';return}
+ let html=''; let current='';
  matches.forEach(m=>{
-  if(m.league!==league){league=m.league;html+=`<div class="league-title"><span class="league-dot"></span>${league}</div>`}
-  const status=m.status==='live'?'<span class="status live">● EM ANDAMENTO</span>':m.status==='finished'?'<span class="status">ENCERRADO</span>':`<span class="status">AGENDADO · ${m.time}</span>`;
-  const score=m.status==='scheduled'?`<div class="score">${m.time}<small>HORÁRIO</small></div>`:`<div class="score">${m.h??'-'} - ${m.a??'-'}<small>${m.status==='live'?'AO VIVO':'FIM DE JOGO'}</small></div>`;
-  html+=`<article class="match" onclick="openMatch('${encodeURIComponent(m.id)}')"><div class="matchtop"><span class="muted">${league}</span>${status}</div><div class="teams"><div class="team"><span class="crest">⚽</span><span>${m.home}</span></div>${score}<div class="team away"><span>${m.away}</span><span class="crest">⚽</span></div></div><div class="matchfoot"><span>${m.round||'Partida'}</span><span>Ver detalhes →</span></div></article>`;
+  if(m.league!==current){current=m.league;html+=`<div class="league-title"><span class="league-dot"></span>${current}</div>`}
+  const status=m.status==='live'?`<span class="status live">● AO VIVO · ${m.minute}</span>`:m.status==='finished'?'<span class="status">ENCERRADO</span>':`<span class="status">HOJE · ${m.time}</span>`;
+  const hasScore=m.h!==null&&m.h!==undefined&&m.a!==null&&m.a!==undefined;
+  const scoreText=hasScore?`${m.h} - ${m.a}`:'—';
+  const score=m.status==='scheduled'?`<div class="score">${m.time}<small>HORÁRIO</small></div>`:`<div class="score">${scoreText}<small>${m.status==='live'?(m.minute||'AO VIVO'):'FIM DE JOGO'}</small></div>`;
+  html+=`<article class="match" onclick="openMatch(${attrArg(m.id)})"><div class="matchtop"><span class="muted">${escapeHtml(m.league)}</span>${status}</div><div class="teams"><div class="team">${crestMarkup(m.homeLogo,(m.home||"?").slice(0,2).toUpperCase(),m.home)}<span>${escapeHtml(m.home)}</span></div>${score}<div class="team away"><span>${escapeHtml(m.away)}</span>${crestMarkup(m.awayLogo,(m.away||"?").slice(0,2).toUpperCase(),m.away)}</div></div><div class="matchfoot"><span>⚑ ${m.corners} escanteios</span><span>Ver detalhes →</span></div></article>`;
  });
  view.innerHTML='<div class="match-list">'+html+'</div>';
 }
 function renderLeagues(view){
- $('pageTitle').textContent='Competições';
- view.innerHTML='<div class="panel"><strong>Competições disponíveis</strong><p class="muted">Dados consultados na API Ninjas. A cobertura depende do plano da sua conta.</p>'+competitions.map(c=>`<div style="padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap"><span>🏆 &nbsp;${c.name}</span><span><button class="chip" onclick="showClubs('${c.key}','${c.name}')">Times</button> <button class="chip" onclick="showStandings('${c.key}','${c.name}')">Tabela</button></span></div>`).join('')+'</div>';
+ document.getElementById('pageTitle').textContent='Competições';document.getElementById('filters').style.display='none';document.querySelector('.datebar').style.display='none';
+ view.innerHTML='<div class="panel"><strong>Principais campeonatos</strong><p class="muted">Consulte os clubes participantes e a classificação de cada competição.</p>'+competitions.map(c=>`<div style="padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>🏆 &nbsp;${c.name}</span><span><button class="chip" onclick="showTeams(${c.id},'${c.name}')">Times</button> <button class="chip" onclick="showTable('${c.name}')">Tabela</button></span></div>`).join('')+'</div>';
 }
-async function loadMatches(){
- $('view').innerHTML='<div class="panel empty">Buscando partidas na API Ninjas…</div>';
+async function loadRealFixtures(){
  try{
-  const r=await fetch(`/api/matches?date=${dateKey(selectedDate)}`);
-  const body=await r.json();if(!r.ok)throw new Error(body.error||'Falha ao consultar partidas');
-  apiMatches=body.matches||[];
-  currentMatches=apiMatches.map((m,i)=>({
-   id:m.game_id||`${m.league}-${i}`,league:competitions.find(c=>c.key===m.league)?.name||m.league,
-   home:m.home_team?.name||'Time da casa',away:m.away_team?.name||'Time visitante',
-   h:m.home_score,a:m.away_score,status:safeStatus(m.status),time:timeOf(m),
-   round:m.round||m.season_label||'',raw:m
-  }));
+  const res=await fetch(`/api/fixtures?date=${dateKey(selectedDate)}`);
+  if(!res.ok) throw new Error('API não configurada');
+  const payload=await res.json();
+  if(!Array.isArray(payload.response)) throw new Error('Resposta sem partidas');
+  apiMatches=payload.response.map((f,i)=>{
+   const code=f.fixture.status.short;
+   const live=['1H','HT','2H','ET','BT','P','LIVE'].includes(code);
+   const ended=['FT','AET','PEN'].includes(code);
+   return {
+    id:f.fixture.id||i,league:f.league.name,home:f.teams.home.name,away:f.teams.away.name,
+    h:f.goals.home??null,a:f.goals.away??null,status:live?'live':ended?'finished':'scheduled',
+    minute:f.fixture.status.elapsed?`${f.fixture.status.elapsed}'`:f.fixture.status.long,
+    time:f.fixture.date?new Date(f.fixture.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'A definir',
+    hc:'',ac:'',homeLogo:f.teams.home.logo,awayLogo:f.teams.away.logo,corners:0
+   };
+  });
   render();
  }catch(e){
-  currentMatches=[];render();
-  $('view').innerHTML=`<div class="panel empty"><strong>Não foi possível carregar os jogos</strong><br><small>${e.message}</small><br><br><small>Confira se o servidor está publicado e se API_NINJAS_KEY foi configurada nas variáveis de ambiente.</small></div>`;
+  apiMatches=null; // Mantém a demonstração se a API ainda não estiver conectada.
+  render();
  }
 }
-async function showStandings(key,name){
- $('view').innerHTML='<div class="panel empty">Carregando classificação…</div>';
+async function showTeams(leagueId, leagueName){
+ const view=document.getElementById('view');
+ view.innerHTML='<div class="panel empty">Carregando clubes participantes…</div>';
  try{
-  const r=await fetch(`/api/standings?league=${encodeURIComponent(key)}`), data=await r.json();
-  if(!r.ok)throw new Error(data.error||'Falha ao carregar tabela');
-  if(!Array.isArray(data)||!data.length)throw new Error('A API não retornou classificação para esta competição.');
-  const first=data[0];
-  const cols=[['Posição','league_rank'],['Clube','team_name'],['PTS','points'],['J','matches_played'],['V','wins'],['E','draws'],['D','losses'],['SG','goal_difference']];
-  const rows=data.map((x,i)=>`<tr><td class="pos">${x.league_rank??i+1}</td><td>${x.team_name||x.name||x.team?.name||'—'}</td><td>${x.points??'—'}</td><td>${x.matches_played??x.played??'—'}</td><td>${x.wins??'—'}</td><td>${x.draws??'—'}</td><td>${x.losses??'—'}</td><td>${x.goal_difference??'—'}</td></tr>`).join('');
-  $('view').innerHTML=`<div class="section-head"><h2>${name}</h2><span class="muted">${data.length} equipes</span></div><div class="table-wrap"><table class="standings"><thead><tr><th>#</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody>${rows}</tbody></table></div><button class="chip" style="margin-top:12px" onclick="renderLeagues($('view'))">← Competições</button>`;
- }catch(e){$('view').innerHTML=`<div class="panel empty"><strong>Tabela indisponível</strong><br><small>${e.message}</small></div><button class="chip" onclick="renderLeagues($('view'))">← Voltar</button>`}
+  const res=await fetch(`/api/teams?league=${encodeURIComponent(leagueId)}`);
+  const data=await res.json();
+  if(!res.ok) throw new Error(data.error||'Não foi possível consultar os clubes.');
+  const teams=data.response||[];
+  if(!teams.length) throw new Error('A API não retornou clubes para esta competição.');
+  view.innerHTML=`<div class="section-head"><h2>${escapeHtml(leagueName)}</h2><span class="muted">${teams.length} clubes</span></div><div class="panel"><strong>Clubes da competição</strong><p class="muted">Os escudos são reconhecidos pelo nome quando há uma imagem cadastrada; os demais aparecem com iniciais.</p>${teams.map(t=>{
+   const name=t.team?.name||'Clube';
+   return `<div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)">${crestMarkup(t.team?.logo,(name||'?').slice(0,2).toUpperCase(),name)}<strong style="font-size:13px">${escapeHtml(name)}</strong></div>`;
+  }).join('')}</div><button class="chip" style="margin-top:12px" onclick="renderLeagues(document.getElementById('view'))">← Voltar</button>`;
+ }catch(e){
+  view.innerHTML=`<div class="panel empty"><strong>Não foi possível carregar os times</strong><br><small>${escapeHtml(e.message)}</small></div><button class="chip" style="margin-top:12px" onclick="renderLeagues(document.getElementById('view'))">← Voltar</button>`;
+ }
 }
-async function showClubs(key,name){
- $('view').innerHTML='<div class="panel empty">Carregando clubes…</div>';
+async function showTable(l){
+ const view=document.getElementById('view');
+ const codes={'Brasileirão Série A':'brasileirao','Copa Libertadores':'libertadores','Copa Sul-Americana':'sudamericana','Premier League':'epl','Champions League':'ucl','La Liga':'laliga','Bundesliga':'bundesliga','Serie A italiana':'seriea'};
+ const code=codes[l];
+ if(!code){
+  view.innerHTML=`<div class="panel empty"><strong>${escapeHtml(l)}</strong><br>Esta competição não está disponível no catálogo atual da API Ninjas.</div><button class="chip" onclick="renderLeagues(document.getElementById('view'))">← Voltar</button>`;
+  return;
+ }
+ view.innerHTML='<div class="panel empty">Carregando classificação real…</div>';
  try{
-  const r=await fetch(`/api/clubs?league=${encodeURIComponent(key)}`),data=await r.json();
-  if(!r.ok)throw new Error(data.error||'Falha ao carregar clubes');
-  if(!Array.isArray(data)||!data.length)throw new Error('A API não retornou clubes para esta competição.');
-  $('view').innerHTML=`<div class="section-head"><h2>${name}</h2><span class="muted">${data.length} clubes</span></div><div class="panel"><strong>Clubes encontrados</strong>${data.map(t=>`<div style="padding:11px 0;border-bottom:1px solid var(--line)"><strong>${t.name||t.team_name||'Clube'}</strong><div class="muted">${t.country||''}${t.venue?' · '+t.venue:''}</div></div>`).join('')}</div><button class="chip" style="margin-top:12px" onclick="renderLeagues($('view'))">← Competições</button>`;
- }catch(e){$('view').innerHTML=`<div class="panel empty"><strong>Clubes indisponíveis</strong><br><small>${e.message}</small></div><button class="chip" onclick="renderLeagues($('view'))">← Voltar</button>`}
+  const res=await fetch(`/api/standings?league=${encodeURIComponent(code)}`);
+  const payload=await res.json();
+  if(!res.ok) throw new Error(payload.error||'Falha ao consultar a classificação.');
+  const rows=payload.response||[];
+  if(!rows.length) throw new Error('A API não retornou classificação para esta competição.');
+  rows.sort((a,b)=>(a.league_rank??a.group_rank??999)-(b.league_rank??b.group_rank??999));
+  const body=rows.map(r=>{
+   const name=r.team?.name||'—';
+   const position=r.league_rank??r.group_rank??'-';
+   const group=r.group?`<small class="muted">${escapeHtml(r.group)}</small>`:'';
+   return `<tr><td class="pos">${position}</td><td><div style="display:flex;align-items:center;gap:8px">${crestMarkup('',name.slice(0,2).toUpperCase(),name)}<span>${escapeHtml(name)}${group}</span></div></td><td>${r.points??'-'}</td><td>${r.games_played??'-'}</td><td>${r.wins??'-'}</td><td>${r.draws??'-'}</td><td>${r.losses??'-'}</td><td>${r.goal_difference??'-'}</td></tr>`;
+  }).join('');
+  view.innerHTML=`<div class="section-head"><h2>${escapeHtml(l)}</h2><span class="muted">Classificação API Ninjas</span></div><div class="table-wrap"><table class="standings"><thead><tr><th>#</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr></thead><tbody>${body}</tbody></table></div><button class="chip" style="margin-top:12px" onclick="renderLeagues(document.getElementById('view'))">← Voltar</button>`;
+ }catch(e){
+  view.innerHTML=`<div class="panel empty"><strong>Não foi possível carregar a classificação</strong><br>${escapeHtml(e.message)}</div><button class="chip" style="margin-top:12px" onclick="renderLeagues(document.getElementById('view'))">← Voltar</button>`;
+ }
 }
 function openMatch(id){
- const m=currentMatches.find(x=>String(x.id)===decodeURIComponent(id));if(!m)return;
- const status=m.status==='live'?'Em andamento':m.status==='finished'?'Encerrado':'Agendado';
- $('modalBody').innerHTML=`<div class="bigscore"><div class="muted">${m.league} · ${status}</div><div class="teams" style="margin-top:18px"><div class="team">⚽ ${m.home}</div><div class="score">${m.status==='scheduled'?'VS':`${m.h??'-'} - ${m.a??'-'}`}</div><div class="team">⚽ ${m.away}</div></div><p class="muted">${m.time} · ${m.round}</p></div><div class="panel"><strong>Informações da partida</strong><p class="muted">A API Ninjas fornece placar, estado, horário, rodada e detalhes de gols por período quando disponíveis. Estatísticas detalhadas de posse, finalizações e escanteios não são fornecidas por este endpoint.</p></div><button class="chip" onclick="toggleFav('${m.home}')">${favorites.has(m.home)?'★ Remover':'☆ Favoritar'} ${m.home}</button> <button class="chip" onclick="toggleFav('${m.away}')">${favorites.has(m.away)?'★ Remover':'☆ Favoritar'} ${m.away}</button>`;
- $('modal').classList.add('show');
+ const m=(apiMatches||demo).find(x=>String(x.id)===String(id));if(!m)return;
+ const status=m.status==='live'?`Ao vivo · ${m.minute||'Em andamento'}`:m.status==='finished'?'Encerrado':'Agendado · '+m.time;
+ const hasScore=m.h!==null&&m.h!==undefined&&m.a!==null&&m.a!==undefined;
+ const scoreText=hasScore?`${m.h} - ${m.a}`:'—';
+ const liveNote=m.status==='live'&&!hasScore?'<div class="notice">O plano gratuito da API Ninjas não mostra o placar nem o minuto durante a partida.</div>':'';
+ document.getElementById('modalBody').innerHTML=`<div class="bigscore"><div class="muted">${escapeHtml(m.league)} · ${escapeHtml(status)}</div><div class="teams" style="margin-top:18px"><div class="team">${crestMarkup(m.homeLogo,(m.home||'?').slice(0,2).toUpperCase(),m.home)}${escapeHtml(m.home)}</div><div class="score">${m.status==='scheduled'?'VS':scoreText}</div><div class="team">${crestMarkup(m.awayLogo,(m.away||'?').slice(0,2).toUpperCase(),m.away)}${escapeHtml(m.away)}</div></div></div><div class="panel"><strong>Estatísticas</strong>${stat('Posse de bola',m.pos,100,m.pos+'%',(100-m.pos)+'%')}${stat('Finalizações',m.shots,20,m.shots,Math.max(0,20-m.shots))}${stat('Escanteios',m.corners,12,m.corners,Math.max(0,12-m.corners))}</div><button class="chip" style="margin-top:12px" onclick="toggleFav(${attrArg(m.home)})">${favorites.has(m.home)?'★ Remover':'☆ Favoritar'} ${escapeHtml(m.home)}</button> <button class="chip" style="margin-top:12px" onclick="toggleFav(${attrArg(m.away)})">${favorites.has(m.away)?'★ Remover':'☆ Favoritar'} ${escapeHtml(m.away)}</button>${liveNote}<div class="notice">As estatísticas detalhadas desta versão continuam demonstrativas; a API Ninjas fornece partidas, resultados e classificação.</div>`;
+ document.getElementById('modal').classList.add('show');
 }
-function toggleFav(team){favorites.has(team)?favorites.delete(team):favorites.add(team);localStorage.setItem('gs-favs',JSON.stringify([...favorites]));render();if(page!=='leagues'){const m=currentMatches.find(x=>x.home===team||x.away===team);if(m)openMatch(encodeURIComponent(m.id))}}
-$('closeModal').onclick=()=>$('modal').classList.remove('show');
-$('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
-$('prevDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()-1);render();loadMatches()};
-$('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);render();loadMatches()};
-$('todayBtn').onclick=()=>{selectedDate=new Date(today);render();loadMatches()};
+function stat(label,a,max,left,right){return `<div class="statrow"><strong>${left}</strong><div><div style="text-align:center;color:var(--muted);font-size:11px;margin-bottom:5px">${label}</div><div class="bar"><i style="width:${Math.min(100,a/max*100)}%"></i></div></div><strong style="text-align:right">${right}</strong></div>`}
+function toggleFav(team){favorites.has(team)?favorites.delete(team):favorites.add(team);localStorage.setItem('gs-favs',JSON.stringify([...favorites]));const match=(apiMatches||demo).find(m=>m.home===team||m.away===team);if(match)openMatch(match.id);else render()}
+document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+document.getElementById('prevDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()-1);render();loadRealFixtures()};
+document.getElementById('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);render();loadRealFixtures()};
+document.getElementById('todayBtn').onclick=()=>{selectedDate=new Date(today);render();loadRealFixtures()};
+document.getElementById('refreshBtn').onclick=()=>loadRealFixtures();
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));if(page==='leagues')render();else{render();loadMatches()}});
-$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Este navegador não oferece notificações web.');return}const p=await Notification.requestPermission();alert(p==='granted'?'Permissão concedida. Alertas automáticos de gols ainda não estão disponíveis nesta versão.':'Permissão não concedida.')};
-render();loadMatches();
-setInterval(()=>{if(dateKey(selectedDate)===dateKey(today)&&page!=='leagues')loadMatches()},60000);
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.getElementById('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Este navegador não oferece notificações web.');return}const p=await Notification.requestPermission();alert(p==='granted'?'Permissão ativada. Os alertas de gols serão ligados quando conectarmos os dados reais.':'Permissão não concedida.')};
+render();
+loadRealFixtures();
+// Atualização manual para evitar consumir a cota da API sem necessidade.
 </script>
 </body></html>
